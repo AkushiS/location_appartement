@@ -14,6 +14,7 @@ function Housing() {
     fetch(`http://localhost:8080/api/properties/${id}`)
       .then((response) => {
         if (!response.ok) {
+          setErreur(response.status);
           throw new Error(`Erreur HTTP : ${response.status}`);
         }
 
@@ -22,13 +23,12 @@ function Housing() {
       .then((data) => setLogement(data))
       .catch((error) => {
         console.error("Erreur API :", error);
-        setErreur(error.message);
       });
   }, [id]);
 
   console.log(logement);
 
-  if (erreur === "Erreur HTTP : 404") {
+  if (erreur === 404) {
     return <NotFound />;
   }
 
