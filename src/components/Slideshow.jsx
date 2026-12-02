@@ -5,7 +5,7 @@ function Slideshow({ pictures }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   function nextSlide() {
-    setCurrentIndex((currentIndex + 1) % pictures.length);
+    setCurrentIndex((currentIndex + 1) % pictures.length); // % permet de revenir à la 1er image après avoir atteint le maximum ou inversement
   }
 
   function previousSlide() {
@@ -18,11 +18,21 @@ function Slideshow({ pictures }) {
 
       {pictures.length > 1 && (
         <>
-          <button type="button" className="slideshow-prev" onClick={previousSlide} aria-label="Photo précédente">
+          <button
+            type="button"
+            className="slideshow-prev"
+            onClick={previousSlide}
+            aria-label="Photo précédente"
+          >
             <img src={arrow} alt="" />
           </button>
 
-          <button type="button" className="slideshow-next" onClick={nextSlide} aria-label="Photo suivante">
+          <button
+            type="button"
+            className="slideshow-next"
+            onClick={nextSlide}
+            aria-label="Photo suivante"
+          >
             <img src={arrow} alt="" />
           </button>
 

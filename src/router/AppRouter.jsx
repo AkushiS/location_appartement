@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router"; // BrowserRouter permet d'utiliser les fonctionnalités de navigation de React Router ( Routes, Link, NavLink, etc.)
 
 import Header from "../components/Header";
 import Footer from "../components/Footer";

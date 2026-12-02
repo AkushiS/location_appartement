@@ -1,9 +1,9 @@
-import { useParams } from "react-router";
+import { useParams } from "react-router"; // permet de récupérer les paramètres présents dans l'URL
 import { useState, useEffect } from "react";
 import Slideshow from "../components/Slideshow";
-import star from "../assets/star.png";
 import Collapse from "../components/Collapse";
 import NotFound from "./NotFound";
+import star from "../assets/star.png";
 
 function Housing() {
   const { id } = useParams();
@@ -60,12 +60,13 @@ function Housing() {
 
             <div className="housing-rating">
               {Array.from({ length: 5 }, (_, index) => (
+                //Créer un tableau jusqu'à 5, index va de 0 à 4
                 <img
                   key={index}
                   src={star}
                   alt=""
                   className={
-                    index < Number(logement.rating)
+                    index < Number(logement.rating) // Number convertit une valeur en nombre
                       ? "star-active"
                       : "star-inactive"
                   }
@@ -82,7 +83,7 @@ function Housing() {
 
           <Collapse
             title="Équipements"
-            content={logement.equipments.join("\n")}
+            content={logement.equipments.join("\n")} // join("\n") permet de passer à la ligne après chaque élément
           />
         </div>
       )}

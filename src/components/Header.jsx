@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink } from "react-router"; // Link permet de naviguer entre les pages sans recharger entierement le site, NavLink permet de savoir si le lien correspond a la page actuel
 import logo from "../assets/LOGO.png";
 
 function Header() {
